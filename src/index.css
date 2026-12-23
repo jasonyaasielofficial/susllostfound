@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-navy-50: #eef3fb;
+  --color-navy-100: #d8e3f4;
+  --color-navy-200: #b0c5e6;
+  --color-navy-500: #3a5f9e;
+  --color-navy-700: #1b3565;
+  --color-navy-800: #122650;
+  --color-navy-900: #0b1a3a;
+  --color-navy-950: #060f25;
+  --color-leaf-50: #ecf8f2;
+  --color-leaf-300: #7fd1a8;
+  --color-leaf-500: #23975f;
+  --color-leaf-600: #197a4b;
+}
+
+@layer base {
+  body { @apply bg-slate-50 text-slate-800 antialiased dark:bg-navy-950 dark:text-slate-200; }
+  h1, h2, h3 { @apply font-display tracking-tight text-navy-900 dark:text-white; }
+  button, a, select { @apply cursor-pointer; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-leaf-500; }
+}
+
+/* @utility (not a plain class) so the variants below can @apply it */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-navy-900; }
+  .btn-primary { @apply btn bg-navy-800 text-white hover:bg-navy-700 dark:bg-leaf-600 dark:hover:bg-leaf-500; }
+  .btn-green { @apply btn bg-leaf-600 text-white hover:bg-leaf-500; }
+  .btn-ghost { @apply btn border border-slate-300 hover:bg-slate-100 dark:border-white/15 dark:hover:bg-white/10; }
+  .btn-danger { @apply btn border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-400/40 dark:text-red-300 dark:hover:bg-red-500/10; }
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-leaf-500 dark:border-white/15 dark:bg-navy-950 dark:text-white; }
+  .label { @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300; }
+  .muted { @apply text-sm text-slate-500 dark:text-slate-400; }
+  .link { @apply font-semibold text-leaf-600 hover:underline dark:text-leaf-300; }
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize; }
+}
+
+.fade-in { animation: fade 0.35s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
