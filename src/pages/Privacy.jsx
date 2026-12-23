@@ -17,7 +17,7 @@ export default function Privacy() {
         {SECTIONS.map(([title, text]) => <section key={title}><h2 className="font-bold">{title}</h2><p className="mt-1 text-sm">{text}</p></section>)}
         <section>
           <h2 className="font-bold">Deleting your data</h2>
-          <p className="mt-1 text-sm">Delete your account from the Profile tab in your dashboard. This permanently removes your profile, reports, photos, claims and notifications. You can also delete individual open reports from their pages.</p>
+          <p className="mt-1 text-sm">Delete your account from your Profile page. This permanently removes your profile, reports, photos, claims and notifications. You can also delete individual open reports from their pages.</p>
         </section>
       </div>
     </Page>

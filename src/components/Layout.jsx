@@ -35,7 +35,7 @@ export default function Layout({ children }) {
     setDark(!dark);
   };
   const links = [['/lost', 'Lost items'], ['/found', 'Found items'], ['/report/lost', 'Report lost'], ['/report/found', 'Report found'],
-    ...(user ? [['/dashboard', 'Dashboard']] : []), ...(isAdmin ? [['/admin', 'Admin']] : [])];
+    ...(user ? [['/dashboard', 'Dashboard'], ['/profile', 'Profile']] : []), ...(isAdmin ? [['/admin', 'Admin']] : [])];
   const nav = links.map(([to, label]) => (
     <NavLink key={to} to={to} className={({ isActive }) =>
       `rounded-lg px-3 py-2 text-sm font-medium transition ${isActive ? 'bg-white/15 text-white' : 'text-navy-100 hover:bg-white/10'}`}>{label}</NavLink>

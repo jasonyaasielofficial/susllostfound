@@ -9,6 +9,7 @@ import ItemDetail from './pages/ItemDetail.jsx';
 import ReportForm from './pages/ReportForm.jsx';
 import { ForgotPassword, Login, Register, ResetPassword } from './pages/Auth.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import Profile from './pages/Profile.jsx';
 import ClaimDetail from './pages/ClaimDetail.jsx';
 import Notifications from './pages/Notifications.jsx';
 import Privacy from './pages/Privacy.jsx';
@@ -58,6 +59,7 @@ export default function App() {
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/dashboard" element={p(<Dashboard />)} />
+            <Route path="/profile" element={p(<Profile />)} />
             <Route path="/claims/:id" element={p(<Keyed page={ClaimDetail} />)} />
             <Route path="/notifications" element={p(<Notifications />)} />
             <Route path="/privacy" element={<Privacy />} />
