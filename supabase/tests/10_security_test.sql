@@ -15,11 +15,15 @@ grant execute on all functions in schema t to anon, authenticated;
 
 select t.denied($$insert into auth.users(email) values ('x@gmail.com')$$, 'outside email cannot register');
 select t.denied($$insert into auth.users(email) values ('x@evilsab.ac.lk')$$, 'look-alike domain cannot register');
+insert into protected_owner_emails(email) values ('owner1@gmail.com'), ('owner2@ms.sab.ac.lk');
 insert into auth.users(id,email,raw_user_meta_data) values
  ('00000000-0000-0000-0000-00000000000a','owner@std.foc.sab.ac.lk','{"full_name":"Owner","role":"admin"}'),
  ('00000000-0000-0000-0000-00000000000b','finder@sab.ac.lk','{"full_name":"Finder"}'),
  ('00000000-0000-0000-0000-00000000000c','other@sab.ac.lk','{"full_name":"Other"}'),
- ('00000000-0000-0000-0000-00000000000d','admin@sab.ac.lk','{"full_name":"Admin"}');
+ ('00000000-0000-0000-0000-00000000000d','admin@sab.ac.lk','{"full_name":"Admin"}'),
+ ('00000000-0000-0000-0000-00000000000e','owner1@gmail.com','{"full_name":"Protected Owner One"}'),
+ ('00000000-0000-0000-0000-00000000000f','owner2@ms.sab.ac.lk','{"full_name":"Protected Owner Two"}');
+select t.ok((select count(*) = 2 from profiles where is_owner and role = 'admin' and not is_suspended), 'designated accounts are protected admins');
 select t.ok((select role='student' from profiles where full_name='Owner'), 'role in sign-up metadata is ignored');
 update profiles set role='admin' where full_name='Admin';
 update profiles set phone='0771234567' where full_name in ('Owner','Finder');
@@ -95,6 +99,7 @@ insert into announcements(title,body) values ('Welcome','The platform is open.')
 select t.ok((admin_analytics()->>'recovery_pct')::numeric = 100, 'analytics recovery percentage');
 select t.ok((select sum((m->>'recovered')::int)=1 from json_array_elements(admin_analytics()->'monthly') m), 'monthly recoveries');
 select admin_set_user('00000000-0000-0000-0000-00000000000c','student',true) \g /dev/null
+select t.denied($$select admin_set_user('00000000-0000-0000-0000-00000000000e','student',true)$$, 'admin cannot demote or suspend a protected owner');
 set test.uid = '00000000-0000-0000-0000-00000000000c';
 select t.ok((select count(*)=0 from notifications where kind='announcement' and user_id<>auth.uid()), 'notifications are private');
 select t.denied($$insert into items(type,title,description,category_id,location_id,event_date) values ('lost','Blocked','Suspended user report',1,9,current_date)$$, 'suspended user cannot post');

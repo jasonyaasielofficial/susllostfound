@@ -61,11 +61,9 @@ export function Register() {
   const { user } = useAuth();
   if (user) return <Navigate to="/dashboard" replace />;
   return (
-    <AuthForm title="Create your account" sub={`Only ${ALLOWED_DOMAINS.map((d) => `@${d}`).join(' or ')} addresses can register.`} button="Register"
+    <AuthForm title="Create your account" sub={`Only ${ALLOWED_DOMAINS.map((d) => `@${d}`).join(' or ')} addresses and designated owner accounts can register.`} button="Register"
       footer={<><Link className="link" to="/login">I already have an account</Link><span>By registering you accept the <Link className="link" to="/privacy">privacy and terms</Link>.</span></>}
       onSubmit={async ({ email, password, full_name, student_id }) => {
-        const domain = email.trim().toLowerCase().split('@')[1] || '';
-        if (!ALLOWED_DOMAINS.some((d) => domain === d || domain.endsWith(`.${d}`))) throw new Error(`Use an address ending in ${ALLOWED_DOMAINS.join(' or ')}`);
         if (full_name.trim().length < 2) throw new Error('Enter your full name');
         unwrap(await supabase.auth.signUp({ email: email.trim(), password,
           options: { data: { full_name: full_name.trim(), student_id: student_id.trim() }, emailRedirectTo: `${location.origin}/login` } }));

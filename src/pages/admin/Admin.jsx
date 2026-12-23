@@ -36,11 +36,12 @@ function Users() {
       <Rows q={q} empty="No users found" render={(u) => (
         <>
           <Who title={u.full_name} sub={`${u.email} ${u.student_id ? `· ${u.student_id}` : ''}`} />
+          {u.is_owner && <Badge value="protected owner" tone="green" />}
           {u.is_suspended && <Badge value="suspended" tone="red" />}
-          <select className="input !w-32" aria-label={`Role of ${u.full_name}`} value={u.role} disabled={u.id === user.id} onChange={(e) => set(u, e.target.value, u.is_suspended)}>
+          <select className="input !w-32" aria-label={`Role of ${u.full_name}`} value={u.role} disabled={u.id === user.id || u.is_owner} onChange={(e) => set(u, e.target.value, u.is_suspended)}>
             <option value="student">Student</option><option value="staff">Staff</option><option value="admin">Admin</option>
           </select>
-          <button className={u.is_suspended ? 'btn-ghost' : 'btn-danger'} disabled={u.id === user.id}
+          <button className={u.is_suspended ? 'btn-ghost' : 'btn-danger'} disabled={u.id === user.id || u.is_owner}
             onClick={() => confirm(`${u.is_suspended ? 'Restore' : 'Suspend'} ${u.full_name}?`) && set(u, u.role, !u.is_suspended)}>{u.is_suspended ? 'Restore' : 'Suspend'}</button>
         </>
       )} />

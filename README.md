@@ -13,7 +13,7 @@ React (Vite) + Tailwind CSS 4 + Supabase (Auth, PostgreSQL, Storage) + Recharts 
 5. **Authentication > SMTP Settings**: add your own SMTP provider. Supabase's built-in mailer is for testing only (very low limits, restricted recipients), so students would not receive verification emails without this.
 
 ### Which email addresses can register
-Only `sab.ac.lk` and its subdomains. **Check what addresses SUSL students really have.** To add another domain:
+Only `sab.ac.lk` and its subdomains, plus exact email addresses configured as protected owners. **Check what addresses SUSL students really have.** To add another domain:
 ```sql
 insert into public.allowed_email_domains values ('example.ac.lk');
 ```
@@ -27,12 +27,10 @@ npm run dev
 ```
 Commit the generated `package-lock.json`.
 
-## 3. Make the first administrator
-Register and verify your own account, then run in the SQL Editor:
-```sql
-update public.profiles set role = 'admin' where email = 'you@sab.ac.lk';
-```
-After that, manage roles (student / staff / admin) in the app.
+## 3. Protected owner accounts and administration
+Run `supabase/migrations/004_protected_owners.sql` after the first three migrations. Add the exact protected-owner email addresses to `public.protected_owner_emails`, then promote existing matching profiles with `role = 'admin'`, `is_owner = true`, and `is_suspended = false`. New accounts using those exact addresses receive protected-owner access on signup. Other Gmail addresses are not allowed. Owners must verify their email before signing in.
+
+Protected owners have the existing admin tools: analytics, user and role management, item and claim moderation, categories, locations and announcements. Other admins cannot demote or suspend protected owners. For an existing project, run this migration once in the Supabase SQL Editor, then configure the owner email addresses there; for a new project, include it after `003_reference_data.sql`.
 
 ## 4. Deploy
 Push to GitHub, import the repository in Vercel (framework: Vite), and add the `VITE_` variables. `vercel.json` handles page refreshes and security headers.
