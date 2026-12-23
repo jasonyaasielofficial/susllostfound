@@ -24,18 +24,27 @@ function Users() {
   const { user } = useAuth();
   const [term, setTerm] = useState('');
   const [q, act] = useList(() => {
-    let query = supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(50);
+    let query = supabase.from('profiles').select('*, faculty:locations!profiles_faculty_id_fkey(name)').order('created_at', { ascending: false }).limit(50);
     const s = term.replace(/[^\p{L}\p{N} @._-]/gu, '');
-    if (s) query = query.or(`full_name.ilike.%${s}%,email.ilike.%${s}%,student_id.ilike.%${s}%`);
+    if (s) query = query.or(`full_name.ilike.%${s}%,email.ilike.%${s}%,student_id.ilike.%${s}%,phone.ilike.%${s}%`);
     return query;
   }, [term]);
   const set = (u, role, suspended) => act(() => supabase.rpc('admin_set_user', { p_user: u.id, p_role: role, p_suspended: suspended }));
   return (
     <>
-      <input className="input mb-3" aria-label="Search users" placeholder="Search name, email or number (newest 50 shown)" value={term} onChange={(e) => setTerm(e.target.value)} />
+      <input className="input mb-3" aria-label="Search users" placeholder="Search name, email, number or phone (newest 50 shown)" value={term} onChange={(e) => setTerm(e.target.value)} />
       <Rows q={q} empty="No users found" render={(u) => (
         <>
-          <Who title={u.full_name} sub={`${u.email} ${u.student_id ? `· ${u.student_id}` : ''}`} />
+          <Who title={u.full_name} sub={
+            <div className="mt-1 space-y-0.5">
+              <div>{u.email}</div>
+              <div>Student/staff number: {u.student_id || 'Not provided'}</div>
+              <div>Phone: {u.phone || 'Not provided'}</div>
+              <div>Faculty: {u.faculty?.name || 'Not set'}</div>
+              <div>Joined: {fmtDate(u.created_at)}</div>
+            </div>
+          } />
+          <Badge value={u.role} />
           {u.is_owner && <Badge value="protected owner" tone="green" />}
           {u.is_suspended && <Badge value="suspended" tone="red" />}
           <select className="input !w-32" aria-label={`Role of ${u.full_name}`} value={u.role} disabled={u.id === user.id || u.is_owner} onChange={(e) => set(u, e.target.value, u.is_suspended)}>
@@ -43,6 +52,22 @@ function Users() {
           </select>
           <button className={u.is_suspended ? 'btn-ghost' : 'btn-danger'} disabled={u.id === user.id || u.is_owner}
             onClick={() => confirm(`${u.is_suspended ? 'Restore' : 'Suspend'} ${u.full_name}?`) && set(u, u.role, !u.is_suspended)}>{u.is_suspended ? 'Restore' : 'Suspend'}</button>
+          <button className="btn-danger" disabled={u.id === user.id || u.is_owner}
+            onClick={() => confirm(`Permanently delete ${u.full_name} (${u.email}) and all associated reports, photos, claims and notifications? This cannot be undone.`) &&
+              act(async () => {
+                const result = await supabase.functions.invoke('admin-delete-user', { body: { userId: u.id } });
+                if (result.error) {
+                  let message = result.error.message;
+                  if (result.error.context instanceof Response) {
+                    const body = await result.error.context.clone().json();
+                    if (typeof body.error === 'string') message = body.error;
+                  }
+                  throw new Error(message);
+                }
+                return { data: result.data, error: null };
+              }, 'User and associated data deleted')}>
+            Delete account
+          </button>
         </>
       )} />
     </>

@@ -42,11 +42,18 @@ select cron.schedule('expire-listings', '0 19 * * *', 'select public.expire_old_
 ```
 
 ## Self-service account deletion
-Deploy the account deletion Edge Function with the Supabase CLI:
+Deploy the account-deletion Edge Function with the Supabase CLI:
 ```bash
 supabase functions deploy delete-account
 ```
 The function requires a recent password verification, removes every object under that user's folder in the private `item-images` bucket, then deletes the Auth user. The profile, reports, claims, flags and notifications are removed by the database's foreign-key cascades. If photo cleanup fails, the function stops before deleting the account and reports the error.
+
+## Admin user management
+Deploy the administrator account-deletion Edge Function:
+```bash
+supabase functions deploy admin-delete-user
+```
+In Admin → Users, administrators can view profile details and permanently delete accounts with their reports, photos, claims, notifications and other related records. The function verifies administrator access server-side, prevents self-deletion, and refuses to delete protected owners. Users can delete their own account from their Profile page.
 
 The function uses Supabase's server-side `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` environment variables. **Never expose the service-role key in a `VITE_` variable or browser code.**
 
