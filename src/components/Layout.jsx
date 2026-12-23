@@ -71,7 +71,7 @@ export default function Layout({ children }) {
       <footer className="border-t border-slate-200 py-8 dark:border-white/10">
         <div className="wrap muted flex flex-wrap justify-between gap-2">
           <p>SUSL Lost &amp; Found · Lost It? Find It. Return It.</p>
-          <p>An independent personal project.</p>
+          <p>© {new Date().getFullYear()} Jason Yaasiel</p>
           <Link className="link" to="/privacy">Privacy and terms</Link>
         </div>
       </footer>

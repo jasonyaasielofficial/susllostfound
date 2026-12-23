@@ -26,7 +26,7 @@ export default function Profile() {
             <Field label="Student / staff number"><input name="student_id" className="input" maxLength={30} defaultValue={profile.student_id || ''} /></Field>
             <Field label="Phone" hint="Never public"><input name="phone" type="tel" className="input" pattern="\+?[0-9 \(\)\-]{7,20}" defaultValue={profile.phone || ''} /></Field>
             <Field label="Faculty"><select name="faculty_id" className="input" defaultValue={profile.faculty_id || ''}><option value="">Not set</option>{faculties.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</select></Field>
-            <p className="muted sm:col-span-2">Account type: <Badge value={profile.role} /></p>
+            <p className="muted sm:col-span-2">Account type: <Badge value={profile.is_owner ? 'Owner / Admin' : profile.role} /></p>
             <button className="btn-primary sm:col-span-2">Save profile</button>
           </form>
           <DeleteAccount />
