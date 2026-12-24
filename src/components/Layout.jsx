@@ -48,7 +48,7 @@ export default function Layout({ children }) {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-900 shadow-lg shadow-navy-950/10">
         <div className="wrap flex h-16 items-center gap-2">
           <Link to="/" aria-label="SUSL Lost & Found home" className="mr-auto flex min-w-0 items-center gap-2">
-            <img src="/logo.png" alt="" className="h-10 w-10 shrink-0 rounded-xl object-cover" />
+            <img src="/logo.png" alt="" className="h-10 w-10 shrink-0 rounded-2xl object-cover" />
             <span className="whitespace-nowrap font-display text-xs font-extrabold tracking-wide text-white sm:text-sm">SUSL LOST &amp; FOUND</span>
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">{nav}</nav>
