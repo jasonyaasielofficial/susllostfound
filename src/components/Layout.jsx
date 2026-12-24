@@ -69,7 +69,7 @@ export default function Layout({ children }) {
       {profile?.is_suspended && <p role="alert" className="bg-red-600 py-2 text-center text-sm text-white">Your account is suspended. Contact an administrator.</p>}
       <main id="main" className="flex-1">{children}</main>
       <footer className="border-t border-slate-200 py-8 dark:border-white/10">
-        <div className="wrap muted flex flex-wrap justify-between gap-2">
+        <div className="wrap muted flex flex-col items-center gap-2 text-center">
           <p>SUSL Lost &amp; Found · Lost It? Find It. Return It.</p>
           <div>
             <p>© {new Date().getFullYear()} SUSL Lost &amp; Found. All rights reserved.</p>
