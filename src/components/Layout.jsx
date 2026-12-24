@@ -69,13 +69,13 @@ export default function Layout({ children }) {
       {profile?.is_suspended && <p role="alert" className="bg-red-600 py-2 text-center text-sm text-white">Your account is suspended. Contact an administrator.</p>}
       <main id="main" className="flex-1">{children}</main>
       <footer className="border-t border-slate-200 py-8 dark:border-white/10">
-        <div className="wrap muted flex flex-col items-center gap-2 text-center">
-          <p>SUSL Lost &amp; Found · Lost It? Find It. Return It.</p>
-          <div>
+        <div className="wrap muted grid grid-cols-1 items-center gap-2 text-center sm:grid-cols-3">
+          <p className="sm:text-left">SUSL Lost &amp; Found · Lost It? Find It. Return It.</p>
+          <div className="sm:text-center">
             <p>© {new Date().getFullYear()} SUSL Lost &amp; Found. All rights reserved.</p>
             <p>Designed and built by Jason Yaasiel</p>
           </div>
-          <Link className="link" to="/privacy">Privacy and terms</Link>
+          <Link className="link sm:text-right" to="/privacy">Privacy and terms</Link>
         </div>
       </footer>
     </div>
