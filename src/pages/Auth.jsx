@@ -42,6 +42,15 @@ export function Login() {
   const [email, setEmail] = useState('');
   if (user) return <Navigate to={from} replace />;
 
+  const login = async ({ password }) => {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      if (error.code === 'invalid_credentials') throw new Error('Invalid email or password');
+      throw error;
+    }
+    push('Welcome back');
+  };
+
   const resend = async () => {
     if (!email) return push('Enter your email first', true);
     const { error } = await supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${location.origin}/login` } });
@@ -49,7 +58,7 @@ export function Login() {
   };
   return (
     <AuthForm title="Log in" button="Log in"
-      onSubmit={async ({ password }) => { unwrap(await supabase.auth.signInWithPassword({ email, password })); push('Welcome back'); }}
+      onSubmit={login}
       footer={<><Link className="link" to="/register">Create an account</Link><Link className="link" to="/forgot-password">Forgot password?</Link>
         <button type="button" className="link" onClick={resend}>Resend verification email</button></>}>
       <Field label="Email" hint={EMAIL_HINT}><input className="input" type="email" placeholder="24fis0000@sab.ac.lk" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
