@@ -11,7 +11,7 @@ export default function Dashboard() {
   const [tab, setTab] = useState('lost');
   const q = useLoad(async () => {
     const [items, claims, notes] = await Promise.all([
-      supabase.from('items').select(itemSelect(true)).eq('reporter_id', user.id).order('created_at', { ascending: false }).then(unwrap).then(withImageUrls),
+      supabase.from('items').select(itemSelect(true)).eq('reporter_id', user.id).neq('status', 'removed').order('created_at', { ascending: false }).then(unwrap).then(withImageUrls),
       supabase.from('claims').select('id,status,created_at,item:items!claims_item_id_fkey(title)').eq('claimant_id', user.id).order('created_at', { ascending: false }).then(unwrap),
       supabase.from('notifications').select('*').order('created_at', { ascending: false }).limit(4).then(unwrap),
     ]);

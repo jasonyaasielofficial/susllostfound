@@ -29,7 +29,8 @@ function AuthForm({ title, sub, button, onSubmit, children, footer }) {
   );
 }
 
-const Email = () => <Field label="Email"><input className="input" name="email" type="email" required autoComplete="email" /></Field>;
+const EMAIL_HINT = 'A @sab.ac.lk email address is preferred (e.g. 24fis0000@sab.ac.lk).';
+const Email = () => <Field label="Email" hint={EMAIL_HINT}><input className="input" name="email" type="email" placeholder="24fis0000@sab.ac.lk" required autoComplete="email" /></Field>;
 const NewPassword = ({ label = 'Password' }) => (
   <Field label={label} hint="At least 8 characters"><input className="input" name="password" type="password" minLength={8} maxLength={72} required autoComplete="new-password" /></Field>
 );
@@ -51,7 +52,7 @@ export function Login() {
       onSubmit={async ({ password }) => { unwrap(await supabase.auth.signInWithPassword({ email, password })); push('Welcome back'); }}
       footer={<><Link className="link" to="/register">Create an account</Link><Link className="link" to="/forgot-password">Forgot password?</Link>
         <button type="button" className="link" onClick={resend}>Resend verification email</button></>}>
-      <Field label="Email"><input className="input" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
+      <Field label="Email" hint={EMAIL_HINT}><input className="input" type="email" placeholder="24fis0000@sab.ac.lk" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
       <Field label="Password"><input className="input" name="password" type="password" required autoComplete="current-password" /></Field>
     </AuthForm>
   );
